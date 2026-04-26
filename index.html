@@ -1,1 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación de Cumpleaños</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
+        body {
+            background: #7bc7c2;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: #efb2c9;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            overflow: hidden;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .video-container {
+            position: relative;
+            padding-top: 100%;
+            background: #241f21;
+        }
+
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        h1 {
+            color: #241f21;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #241f21;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .info-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: #7bc7c2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 15px;
+            font-size: 1.2em;
+        }
+
+        .info-text {
+            flex: 1;
+        }
+
+        .info-text h3 {
+            color: #241f21;
+            margin-bottom: 5px;
+            font-size: 1em;
+        }
+
+        .info-text p {
+            color: #241f21;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: #7bc7c2;
+            color: #241f21;
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            color: #241f21;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .rsvp-section {
+            background: white;
+            border: 2px solid #f0f0f0;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .rsvp-title {
+            color: #241f21;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.3em;
+        }
+
+        .counter-group {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+
+        .counter-item {
+            text-align: center;
+        }
+
+        .counter-label {
+            color: #241f21;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .counter-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #f8f9fa;
+            padding: 5px 15px;
+            border-radius: 30px;
+        }
+
+        .counter-btn {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: white;
+            border-radius: 50%;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #667eea;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+        }
+
+        .counter-btn:hover {
+            background: #7bc7c2;
+            color: white;
+        }
+
+        .counter-value {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #241f21;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .total-display {
+            background: #7bc7c2;
+            color: #241f21;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .total-display h3 {
+            font-size: 1.1em;
+            margin-bottom: 5px;
+            opacity: 0.9;
+        }
+
+        .total-display p {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .btn-confirm {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            margin-top: 15px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .nombre-input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .nombre-input:focus {
+            outline: none;
+            border-color: #7bc7c2;
+        }
+
+        .mensaje-exito {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: center;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .mensaje-error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: center;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid#7bc7c2;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .contador-visitas {
+            background: #f0f0f0;
+            padding: 8px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #241f21;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="video-container">
+            <video controls poster="https://via.placeholder.com/600x600/667eea/ffffff?text=Video+de+Invitación">
+                <source src="invitacion.mp4" type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
+        </div>
+
+        <div class="content">
+            <h1>🎉 ¡Estás Invitado! 🎉</h1>
+            <p class="subtitle">Te esperamos para celebrar juntos este día especial</p>
+
+            <!-- Contador de visitas (solo visual) -->
+            <div class="contador-visitas" id="contador-visitas">
+                👀 "Confirmaciones guardadas en Google Sheets"
+            </div>
+
+            <div class="info-section">
+                <div class="info-item">
+                    <div class="info-icon">📅</div>
+                    <div class="info-text">
+                        <h3>Fecha y Hora</h3>
+                        <p>Sábado 30 de Mayo, 2026 - 17:30 hrs</p>
+                        <div class="button-group">
+                            <button class="btn btn-primary" onclick="addToCalendar()">
+                                📆 Agendar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div class="info-text">
+                        <h3>Ubicación</h3>
+                        <p>Colectora Oeste 1060, 1er Piso, Loma Verde</p>
+                        <div class="button-group">
+                            <a href="https://maps.app.goo.gl/eWpFADfYTAJniKfx7" 
+                               target="_blank" 
+                               class="btn btn-primary">
+                                🗺️ Ver en GPS
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rsvp-section">
+                <h3 class="rsvp-title">Confirma tu Asistencia</h3>
+                
+                <input type="text" 
+                       class="nombre-input" 
+                       id="nombre-familia" 
+                       placeholder="👪 Tu nombre o el de tu familia (ej: Familia García)"
+                       maxlength="50">
+
+                <div class="counter-group">
+                    <div class="counter-item">
+                        <div class="counter-label">👨 Adultos</div>
+                        <div class="counter-controls">
+                            <button class="counter-btn" onclick="updateCount('adultos', -1)">-</button>
+                            <span class="counter-value" id="adultos-count">0</span>
+                            <button class="counter-btn" onclick="updateCount('adultos', 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="counter-item">
+                        <div class="counter-label">🧒 Niños</div>
+                        <div class="counter-controls">
+                            <button class="counter-btn" onclick="updateCount('ninos', -1)">-</button>
+                            <span class="counter-value" id="ninos-count">0</span>
+                            <button class="counter-btn" onclick="updateCount('ninos', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="total-display">
+                    <h3>Total de personas</h3>
+                    <p id="total-personas">0</p>
+                </div>
+
+                <div class="loading" id="loading">
+                    <div class="loading-spinner"></div>
+                    <p style="margin-top: 10px;">Enviando confirmación...</p>
+                </div>
+
+                <div class="mensaje-exito" id="mensaje-exito">
+                    ✅ ¡Gracias por confirmar! Tu asistencia ha sido registrada en Google Sheets.
+                </div>
+
+                <div class="mensaje-error" id="mensaje-error">
+                    ❌ Hubo un error al guardar. Por favor, intenta de nuevo.
+                </div>
+
+                <button class="btn btn-confirm" onclick="confirmarAsistencia()" id="btn-confirmar">
+                    ✅ Confirmar Asistencia
+                </button>
+            </div>
+
+            <footer>
+                <p>✨ Te esperamos para compartir este día especial ✨</p>
+                <p style="font-size: 0.8em; margin-top: 10px;">
+                    📊 Las confirmaciones se guardan en Google Sheets
+                </p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Configuración - ¡REEMPLAZA CON TU URL DE APPS SCRIPT!
+        const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbygP6P8TlFy--uUKZDW43tSmB_cql3yl-3sP2fMCLTcPftL-16wyZW10cHW4ofSF88sIw/exec';
+        
+        let adultos = 0;
+        let ninos = 0;
+
+        function updateCount(tipo, cambio) {
+            if (tipo === 'adultos') {
+                adultos = Math.max(0, adultos + cambio);
+                document.getElementById('adultos-count').textContent = adultos;
+            } else {
+                ninos = Math.max(0, ninos + cambio);
+                document.getElementById('ninos-count').textContent = ninos;
+            }
+            document.getElementById('total-personas').textContent = adultos + ninos;
+        }
+
+        function addToCalendar() {
+            const eventTitle = encodeURIComponent('🎉 Cumpleaños 🎉');
+            const eventDetails = encodeURIComponent('Te esperamos para celebrar juntos');
+            const eventLocation = encodeURIComponent('Av. Principal #123');
+            
+            const eventDate = new Date(2024, 6, 15, 16, 0, 0);
+            const endDate = new Date(2024, 6, 15, 18, 0, 0);
+            
+            const startStr = eventDate.toISOString().replace(/-|:|\.\d+/g, '');
+            const endStr = endDate.toISOString().replace(/-|:|\.\d+/g, '');
+            
+            const googleCalendarUrl = `https://www.google.com/calendar/render?action=TEMPLATE&text=${eventTitle}&details=${eventDetails}&location=${eventLocation}&dates=${startStr}/${endStr}`;
+            
+            window.open(googleCalendarUrl, '_blank');
+        }
+
+        function mostrarMensaje(tipo, texto) {
+            if (tipo === 'exito') {
+                const msgExito = document.getElementById('mensaje-exito');
+                msgExito.style.display = 'block';
+                msgExito.textContent = texto || msgExito.textContent;
+                setTimeout(() => {
+                    msgExito.style.display = 'none';
+                }, 5000);
+            } else {
+                const msgError = document.getElementById('mensaje-error');
+                msgError.style.display = 'block';
+                msgError.textContent = texto || msgError.textContent;
+                setTimeout(() => {
+                    msgError.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        async function confirmarAsistencia() {
+            const total = adultos + ninos;
+            const nombreFamilia = document.getElementById('nombre-familia').value.trim();
+            
+            if (!nombreFamilia) {
+                mostrarMensaje('error', '❌ Por favor, ingresa tu nombre o el de tu familia');
+                return;
+            }
+            
+            if (total === 0) {
+                mostrarMensaje('error', '❌ Por favor, indica cuántas personas asistirán');
+                return;
+            }
+
+            // Mostrar loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('btn-confirmar').disabled = true;
+
+            // Preparar datos
+            const datos = {
+                nombre: nombreFamilia,
+                adultos: adultos,
+                ninos: ninos,
+                total: total,
+                fecha: new Date().toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires' })
+            };
+
+            try {
+                // Enviar a Google Apps Script
+                const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // Importante para Google Apps Script
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(datos)
+                });
+
+                // Con no-cors no podemos leer la respuesta, asumimos éxito
+                document.getElementById('loading').style.display = 'none';
+                
+                // Resetear formulario
+                adultos = 0;
+                ninos = 0;
+                document.getElementById('adultos-count').textContent = '0';
+                document.getElementById('ninos-count').textContent = '0';
+                document.getElementById('total-personas').textContent = '0';
+                document.getElementById('nombre-familia').value = '';
+                
+                mostrarMensaje('exito', '✅ ¡Gracias por confirmar! Tu asistencia ha sido registrada en Google Sheets.');
+                
+                // Opcional: Reproducir sonido de confirmación
+                // new Audio('https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3').play();
+                
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('loading').style.display = 'none';
+                mostrarMensaje('error', '❌ Error de conexión. Por favor, intenta de nuevo.');
+            } finally {
+                document.getElementById('btn-confirmar').disabled = false;
+            }
+        }
+
+        // Prevenir envío con Enter
+        document.getElementById('nombre-familia').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                confirmarAsistencia();
+            }
+        });
+
+        // Animaciones para botones
+        document.querySelectorAll('.counter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
